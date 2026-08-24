@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador Matriz LED 8×8 — Conversor de Bases Numéricas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&family=VT323&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+
+    <div class="device">
+    <div class="device-header">
+        <div class="brand"><span>SIMULADOR</span> MATRIZ LED </div>
+        <div class="model">CONVERSOR NUMÉRICO BIDIRECCIONAL</div>
+    </div>
+
+    <div class="main-layout">
+        <!-- COLUMNA IZQUIERDA: MATRIZ 8x8 -->
+        <div class="matrix-bezel">
+        <div class="screw tl"></div><div class="screw tr"></div>
+        <div class="screw bl"></div><div class="screw br"></div>
+        <div class="grid-header">Pantalla LED </div>
+        <div class="grid" id="grid"></div>
+        <div class="mapping-hint">Orden de bits: Fila 0 (Bit 63..56) → Fila 7 (Bit 7..0)</div>
+        </div>
+
+        <!-- COLUMNA DERECHA: ENTRADA, CONVERSIÓN Y SALIDA -->
+        <div class="control-panel">
+        
+        <!-- ENTRADA NUMÉRICA -->
+        <div class="section-box">
+            <div class="section-title">1. Entrada Numérica</div>
+            <div class="field-row">
+            <div class="field" style="flex: 0 0 110px;">
+                <label for="baseSel">Base</label>
+                <select id="baseSel" onchange="validateInput()">
+                <option value="2">Binario</option>
+                <option value="10">Decimal</option>
+                <option value="16" selected>Hexadecimal</option>
+                </select>
+            </div>
+            <div class="field">
+                <label for="numInput">Valor (máx 16 bits)</label>
+                <input type="text" id="numInput" placeholder="ej. A5F0" autocomplete="off" oninput="validateInput()">
+            </div>
+            </div>
+
+            <div class="error-msg" id="errMsg"></div>
+
+            <div class="btn-group" style="margin-top: 8px;">
+            <button class="btn" onclick="convertAndDraw()">Convertir → Matriz</button>
+            <button class="btn secondary" onclick="clearInput()">Limpiar Entrada</button>
+            </div>
+
+            <!-- Muestra proceso de conversión -->
+            <div class="conversion-box" id="conversionBox" style="display:none;">
+            <div class="conversion-title">CONVERSIÓN INTERNA (16 BITS):</div>
+            <div class="conversion-value" id="conversionOutput"></div>
+            </div>
+        </div>
+
+        <!-- SALIDA -->
+        <div class="section-box">
+            <div class="section-title">2. Salida Numérica Sincronizada</div>
+            <div class="readout">
+            <div class="readout-row">
+                <span class="readout-label">HEX:</span>
+                <span class="readout-value" id="hexOut">0000000000000000</span>
+            </div>
+            <div class="readout-row">
+                <span class="readout-label">DEC:</span>
+                <span class="readout-value" id="decOut">0</span>
+            </div>
+            <div class="readout-row">
+                <span class="readout-label">BIN:</span>
+                <span class="readout-value bin" id="binOut">0000000000000000000000000000000000000000000000000000000000000000</span>
+            </div>
+            </div>
+        </div>
+
+        <!-- CONFIGURACIÓN DE COLOR -->
+        <div class="section-box">
+            <div class="section-title">3. Personalización de LEDs</div>
+            <div class="color-section">
+            <span style="font-size:10px; color:var(--silk-dim); text-transform:uppercase;">Color LED:</span>
+            <div class="swatches">
+                <button class="swatch selected" style="background:#39ff6a" data-color="#39ff6a" onclick="pickSwatch(this)"></button>
+                <button class="swatch" style="background:#ff5a36" data-color="#ff5a36" onclick="pickSwatch(this)"></button>
+                <button class="swatch" style="background:#ffb020" data-color="#ffb020" onclick="pickSwatch(this)"></button>
+                <button class="swatch" style="background:#33c9ff" data-color="#33c9ff" onclick="pickSwatch(this)"></button>
+                <button class="swatch" style="background:#f2f2f2" data-color="#f2f2f2" onclick="pickSwatch(this)"></button>
+                <input type="color" id="colorPicker" value="#39ff6a" onchange="setColor(this.value, true)">
+            </div>
+            </div>
+        </div>
+
+        </div>
+    </div>
+
+    <!-- BOTONES DE ACCIÓN GLOBAL Y EJEMPLOS -->
+    <div class="btn-group">
+        <button class="btn secondary" onclick="clearGrid()">Limpiar Matriz</button>
+        <button class="btn secondary" onclick="invertGrid()">Invertir LEDs</button>
+    </div>
+
+    <div class="preset-label">Ejemplos Predeterminados (Tamaño Completo 8×8):</div>
+    <div class="btn-group" style="margin-top:0;">
+        <button class="btn secondary" onclick="loadPreset('A')">Letra A</button>
+        <button class="btn secondary" onclick="loadPreset('B')">Letra B</button>
+        <button class="btn secondary" onclick="loadPreset('C')">Letra C</button>
+        <button class="btn secondary" onclick="loadPreset('E')">Letra E</button>
+        <button class="btn secondary" onclick="loadPreset('I')">Letra I</button>
+        <button class="btn secondary" onclick="loadPreset('J')">Letra J</button>
+        <button class="btn secondary" onclick="loadPreset('1')">Número 1</button>
+        <button class="btn secondary" onclick="loadPreset('2')">Número 2</button>
+        <button class="btn secondary" onclick="loadPreset('heart')">Corazón ♥</button>
+        <button class="btn secondary" onclick="loadPreset('smile')">Carita :) </button>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
